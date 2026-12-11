@@ -33,6 +33,9 @@ public class Payout extends BaseEntity {
     @Column(name = "payout_uuid", length = 36, nullable = false)
     private String payoutUuid;
 
+    @Column(name = "seller_uuid", nullable = false, length = 36)
+    private String sellerUuid;
+
     @Column(name = "trade_uuid", length = 36)
     private String tradeUuid;
 
