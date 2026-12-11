@@ -1,8 +1,11 @@
 package com.spark.backend_payout.payout.entity;
 
 import com.spark.backend_payout.common.entity.BaseEntity;
+import com.spark.backend_payout.payout.entity.custom.Status;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -12,6 +15,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Getter
@@ -40,7 +45,10 @@ public class Payout extends BaseEntity {
     @Column(name = "net_amount", precision = 12, scale = 2, nullable = false)
     private BigDecimal netAmount;
 
+    @Builder.Default
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(name = "status", length = 20, nullable = false)
-    private String status;
+    private Status status = Status.PENDING;
     
 }
